@@ -17,55 +17,43 @@ import java.util.Optional;
 public class InMemoryProductRepository implements ProductRepository {
 
     private final Map<Long, Product> store = new HashMap<>();
-
     private Long nextId = 1L;
 
+    // Keep exactly ONE constructor.
     public InMemoryProductRepository() {
-
         save(new DigitalProduct(
-                null,
-                "Clean Code (E-book)",
-                29.99,
-                "/downloads/clean-code.pdf",
-                4.2
+                null, "Clean Code (E-book)", 29.99,
+                "/downloads/clean-code.pdf", 4.2
         ));
 
         save(new PhysicalProduct(
-                null,
-                "27-inch Monitor",
-                249.99,
-                5.4,
-                "61cm x 41cm x 18cm"
+                null, "27-inch Monitor", 249.99,
+                5.4, "61cm x 41cm x 18cm"
         ));
     }
 
     @Override
     public Product save(Product product) {
-
         if (product.getId() == null) {
             product.setId(nextId++);
         }
 
         store.put(product.getId(), product);
-
         return product;
     }
 
     @Override
     public List<Product> findAll() {
-
         return new ArrayList<>(store.values());
     }
 
     @Override
     public Optional<Product> findById(Long id) {
-
         return Optional.ofNullable(store.get(id));
     }
 
     @Override
     public void delete(Long id) {
-
         store.remove(id);
     }
 }

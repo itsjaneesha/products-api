@@ -31,22 +31,22 @@ public class ProductController {
     // GET product by ID
     @GetMapping("/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.findById(id);
     }
 
-    // ADD a new product
+    // ADD product
     @PostMapping
     public Product addProduct(@RequestBody Product product) {
         return productService.addProduct(product);
     }
 
-    // DELETE product by ID
+    // DELETE product
     @DeleteMapping("/{id}")
     public void deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
     }
 
-    // GET all product summaries
+    // GET product summaries
     @GetMapping("/summaries")
     public List<String> getSummaries() {
         return productService.getAllSummaries();
